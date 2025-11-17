@@ -189,3 +189,6 @@ class SO101ROS(ROS2Robot):
 
 class AnninAR4(ROS2Robot):
     pass
+
+class XArm6ROS(ROS2Robot):
+    pass

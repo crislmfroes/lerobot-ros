@@ -121,3 +121,22 @@ class SO101ROSConfig(ROS2Config):
             gripper_close_position=0.0,
         ),
     )
+
+
+@RobotConfig.register_subclass("xarm6_ros")
+@dataclass
+class XArm6ROSConfig(ROS2Config):
+    
+    action_type: ActionType = ActionType.CARTESIAN_VELOCITY
+
+    ros2_interface: ROS2InterfaceConfig = field(
+        default_factory=lambda: ROS2InterfaceConfig(
+            arm_joint_names=["joint1", "joint2", "joint3", "joint4", "joint5", "joint6"],
+            gripper_joint_name="drive_joint",
+            base_link="link_base",
+            min_joint_positions=[-6.28, -2.059, -3.927, -6.28, -1.69, -6.28],
+            max_joint_positions=[6.28, 2.09, 0.19, 2.0, 3.14, 6.28],
+            gripper_open_position=0.0,
+            gripper_close_position=0.85
+        )
+    )
